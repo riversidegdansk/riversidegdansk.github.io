@@ -6,6 +6,7 @@ import Footer    from '../components/Footer.astro';
 import GTranslate from '../components/GTranslate.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import InstallPrompt from '../components/InstallPrompt.astro';
+import Snowfall from '../components/Snowfall.astro';
 import { ANALYTICS, CONTACT } from '../config/site';
 
 const isProd = import.meta.env.PROD;
@@ -180,6 +181,7 @@ const isHome = pathname === '/';
     <Footer />
     <CookieConsent />
     <InstallPrompt />
+    <Snowfall />
     <GTranslate />
 
     {/* Pomiar kliknięć dla GTM: pobranie menu PDF, przyciski rezerwacji i telefony.
