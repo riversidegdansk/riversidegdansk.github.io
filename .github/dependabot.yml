@@ -13,15 +13,16 @@ updates:
     labels:
       - dependencies
       - npm
+    # Wszystkie drobne aktualizacje (minor + patch) w jednym cotygodniowym PR — bez konfliktów
+    # w package-lock.json między osobnymi PR. Duże wersje (major) przychodzą osobno, do decyzji.
     groups:
-      astro:
+      zaleznosci:
+        update-types: ["minor", "patch"]
+      # Major Tailwinda: oba pakiety muszą iść razem.
+      tailwind:
         patterns:
-          - "astro"
-          - "@astrojs/*"
-      alpinejs:
-        patterns:
-          - "alpinejs"
-          - "@types/alpinejs"
+          - "tailwindcss"
+          - "@tailwindcss/*"
     ignore:
       - dependency-name: "astro"
         update-types: ["version-update:semver-major"]
@@ -41,5 +42,8 @@ updates:
     labels:
       - dependencies
       - github-actions
+    groups:
+      actions:
+        patterns: ["*"]
     commit-message:
       prefix: "chore(actions)"

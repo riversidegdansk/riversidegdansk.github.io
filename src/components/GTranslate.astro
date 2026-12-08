@@ -5,7 +5,7 @@
 ---
 <div class="gtranslate_wrapper"></div>
 <script>
-  window.gtranslateSettings = {
+  (window as Window & { gtranslateSettings?: object }).gtranslateSettings = {
     default_language:  "pl",
     detect_browser_language: false,
     languages:         ["pl","en"],

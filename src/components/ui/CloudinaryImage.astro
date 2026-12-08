@@ -55,7 +55,7 @@ if (sizes)       overrides.sizes       = sizes;
 const image  = publicId ? responsiveImage(publicId, preset, overrides) : null;
 const mobile = publicId && mobilePreset ? responsiveImage(publicId, mobilePreset) : null;
 
-const placeholderRatio = (aspectRatio ?? IMAGE_PRESETS[preset].aspectRatio)?.replace(':', ' / ');
+const placeholderRatio = (aspectRatio ?? (IMAGE_PRESETS[preset] as ImagePreset).aspectRatio)?.replace(':', ' / ');
 ---
 
 {image ? (
