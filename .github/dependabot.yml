@@ -28,6 +28,9 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@astrojs/*"
         update-types: ["version-update:semver-major"]
+      # @astrojs/check obsługuje TypeScript 5–6; nowy major dopiero, gdy check go wspiera.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "chore(deps)"
       include: scope
