@@ -12,6 +12,7 @@ interface Slide {
   title: string;
   description: string;
   mobileObjectPosition?: string;
+  showUntil?: string;  // RRRR-MM-DD — slajd sezonowy, znika następnego dnia (codzienny rebuild)
 }
 
 interface Props {
@@ -24,7 +25,16 @@ interface Props {
 
 const {
   heading = 'Restauracja nad Motławą w Gdańsku',
-  slides = [
+  slides: allSlides = [
+    {
+      type: 'image',
+      image: 'riverside-dym-ogien-gdansk-oprawa-swieta-boze-narodzenie-2026-fot-1',
+      alt: 'Riverside nocą w świątecznej oprawie: podświetlony szyld, choinki i lampki na tarasie',
+      title: 'Święta z Riverside',
+      description: 'Świąteczne zestawy od 179 zł i sylwestrowa kolacja nad Motławą.',
+      mobileObjectPosition: 'object-[70%_center]',
+      showUntil: '2027-01-06',
+    },
     {
       type: 'image',
       image: 'riverside-dym-ogien-gdansk-sekcja-slider-fot-1',
@@ -52,6 +62,9 @@ const {
   menuHref = '/menu',
   menuLabel = 'Zobacz Menu',
 } = Astro.props;
+
+const DAY = 24 * 60 * 60 * 1000;
+const slides = allSlides.filter((s) => !s.showUntil || Date.now() < new Date(s.showUntil).valueOf() + DAY);
 ---
 
 <section
@@ -84,8 +97,8 @@ const {
 
       return (
         <div
-          class="absolute inset-0 h-full w-full transition-opacity duration-[1500ms] ease-in-out"
-          x-bind:class={`active === ${i} ? 'opacity-100 z-10' : 'opacity-0 z-0'`}
+          class={`absolute inset-0 h-full w-full transition-opacity duration-[1500ms] ease-in-out ${i === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
+          x-bind:class={`{ 'opacity-100 z-10': active === ${i}, 'opacity-0 z-0': active !== ${i} }`}
         >
           {slide.type === 'video' && slide.video ? (
             <video
@@ -196,8 +209,8 @@ const {
       >
         {/* Obszar dotyku 24×24 px (WCAG), widoczna kropka zostaje mała */}
         <span
-          class="block h-2 rounded-full transition-all duration-300"
-          x-bind:class={`active === ${i} ? 'bg-glass-accent-amber w-6' : 'bg-glass-muted/50 w-2'`}
+          class={`block h-2 rounded-full transition-all duration-300 ${i === 0 ? 'bg-glass-accent-amber w-6' : 'bg-glass-muted/50 w-2'}`}
+          x-bind:class={`{ 'bg-glass-accent-amber w-6': active === ${i}, 'bg-glass-muted/50 w-2': active !== ${i} }`}
         ></span>
       </button>
     ))}
