@@ -12,6 +12,9 @@
   "hours_friday": "Piątek: 12:00-02:00",
   "hours_saturday": "Sobota: 12:00-02:00",
   "hours_sunday": "Niedziela: 12:00-23:00",
+  "closed_days": [
+    { "date": "2026-12-24", "note": "Wigilia" }
+  ],
   "reservation_url": "https://zjedz.my/riverside-dym-i-ogien-75",
   "social": {
     "facebook": "https://www.facebook.com/riversidegdansk",

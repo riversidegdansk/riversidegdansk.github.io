@@ -24,6 +24,33 @@ const openingHoursSpecification = DAYS.flatMap(([day, value]) => {
     : [];
 });
 
+// Dni, w które lokal jest zamknięty (CMS → Ustawienia → „Dni, w które lokal jest zamknięty”).
+// Pokazujemy tylko dzisiejsze i przyszłe — liczone według daty w Polsce w chwili buildu.
+// Codzienny rebuild (03:30 UTC) usuwa minione daty ze strony następnego dnia rano.
+type ClosedDaySetting = { date?: string; note?: string };
+const todayInPoland = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw' }).format(new Date());
+const closedDayLabel = new Intl.DateTimeFormat('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+const closedDays = ((settingsData as { closed_days?: ClosedDaySetting[] }).closed_days ?? [])
+  .map(({ date = '', note = '' }) => ({ date: String(date).slice(0, 10), note: note.trim() }))
+  .filter(({ date }) => /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= todayInPoland)
+  .sort((a, b) => a.date.localeCompare(b.date))
+  .map(({ date, note }) => ({
+    date,
+    note,
+    // „czwartek, 24 grudnia — Wigilia”
+    label: `${closedDayLabel.format(new Date(`${date}T00:00:00Z`))}${note ? ` — ${note}` : ''}`,
+  }));
+
+// Dla Google: dzień zamknięcia = opens i closes 00:00 w danym dniu.
+const specialOpeningHoursSpecification = closedDays.map(({ date }) => ({
+  '@type': 'OpeningHoursSpecification',
+  validFrom: date,
+  validThrough: date,
+  opens: '00:00',
+  closes: '00:00',
+}));
+
 // „80-748 Gdańsk” → kod pocztowy i miejscowość osobno (schema.org PostalAddress).
 const cityMatch = settingsData.city.match(/^(\d{2}-\d{3})\s+(.+)$/);
 
@@ -66,6 +93,8 @@ export const CONTACT = {
   region: 'pomorskie',
   country: 'PL',
   openingHoursSpecification,
+  closedDays,
+  specialOpeningHoursSpecification,
   lat: 54.34801648908613,
   lng: 18.656882571164516,
   mapsUrl: 'https://maps.app.goo.gl/8UKffkh9tswHGx647',

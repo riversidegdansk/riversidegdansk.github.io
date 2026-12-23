@@ -51,7 +51,7 @@ Lokalizacja: ${CONTACT.address}, ${CONTACT.city}. Z Długiego Targu przez Zielon
 
 ## Godziny otwarcia
 
-${CONTACT.hours.map(h => `- ${h}`).join('\n')}
+${CONTACT.hours.map(h => `- ${h}`).join('\n')}${CONTACT.closedDays.length ? `\n\nLokal nieczynny: ${CONTACT.closedDays.map(d => d.label).join('; ')}.` : ''}
 
 ---
 

@@ -80,6 +80,9 @@ const orgJsonLd = {
     longitude:  CONTACT.lng,
   },
   openingHoursSpecification: CONTACT.openingHoursSpecification,
+  ...(CONTACT.specialOpeningHoursSpecification.length > 0 && {
+    specialOpeningHoursSpecification: CONTACT.specialOpeningHoursSpecification,
+  }),
   servesCuisine:       RESTAURANT.servesCuisine,
   hasMenu:             `${SITE.finalUrl}/menu/`,
   acceptsReservations: CONTACT.reservationUrl,

@@ -23,6 +23,14 @@ interface Props {
   menuLabel?: string;
 }
 
+// Opis świątecznego slajdu zmienia się z datą buildu (codzienny rebuild rano):
+// do 23.12 — oferta świąteczna, 24–31.12 — Sylwester, od 1.01 — życzenia (slajd znika po 6.01).
+const todayInPoland = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw' }).format(new Date());
+const christmasSlideDescription =
+  todayInPoland <= '2026-12-23' ? 'Świąteczne zestawy od 179 zł i sylwestrowa kolacja nad Motławą.'
+  : todayInPoland <= '2026-12-31' ? 'Sylwestrowa kolacja nad Motławą — sprawdź menu na 31 grudnia.'
+  : 'Dziękujemy za wspólny rok i do zobaczenia nad Motławą w 2027!';
+
 const {
   heading = 'Restauracja nad Motławą w Gdańsku',
   slides: allSlides = [
@@ -31,7 +39,7 @@ const {
       image: 'riverside-dym-ogien-gdansk-oprawa-swieta-boze-narodzenie-2026-fot-1',
       alt: 'Riverside nocą w świątecznej oprawie: podświetlony szyld, choinki i lampki na tarasie',
       title: 'Święta z Riverside',
-      description: 'Świąteczne zestawy od 179 zł i sylwestrowa kolacja nad Motławą.',
+      description: christmasSlideDescription,
       mobileObjectPosition: 'object-[70%_center]',
       showUntil: '2027-01-06',
     },

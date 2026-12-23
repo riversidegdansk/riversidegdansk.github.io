@@ -1,0 +1,23 @@
+---
+// Najbliższe dni, w które lokal jest zamknięty — pod godzinami otwarcia.
+// Dane: CMS → Ustawienia → „Dni, w które lokal jest zamknięty” (src/data/settings.json).
+import { CONTACT } from '../../config/site';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+const days = CONTACT.closedDays;
+---
+
+{days.length > 0 && (
+  <div class:list={['rounded-3xl border border-glass-accent-fire/60 bg-glass-anthracite px-6 py-5', className]}>
+    <p class="mb-2 text-sm uppercase tracking-widest text-glass-accent-fire">Lokal nieczynny</p>
+    <ul class="list-none p-0 m-0 text-glass-white leading-loose">
+      {days.map((d) => (
+        <li><time datetime={d.date}>{d.label.charAt(0).toUpperCase() + d.label.slice(1)}</time></li>
+      ))}
+    </ul>
+  </div>
+)}

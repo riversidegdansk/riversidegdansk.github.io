@@ -243,10 +243,29 @@ collections:
         label: Dane strony i social media
         file: src/data/settings.json
         fields:
-          - { name: phone,   label: Telefon, widget: string }
+          - { name: phone,         label: Telefon (główny), widget: string }
+          - { name: phone_bot,     label: Telefon do rezerwacji stolików, widget: string }
+          - { name: phone_manager, label: Telefon w sprawie imprez, widget: string }
           - { name: email,   label: Email,   widget: string }
           - { name: address, label: Adres,   widget: string }
-          - { name: hours,   label: Godziny, widget: string }
+          - { name: city,    label: "Kod pocztowy i miasto", widget: string, hint: "Np. 80-748 Gdańsk" }
+          - { name: hours_monday,    label: Godziny — poniedziałek, widget: string, hint: "Format: Poniedziałek: 12:00-23:00" }
+          - { name: hours_tuesday,   label: Godziny — wtorek,       widget: string }
+          - { name: hours_wednesday, label: Godziny — środa,        widget: string }
+          - { name: hours_thursday,  label: Godziny — czwartek,     widget: string }
+          - { name: hours_friday,    label: Godziny — piątek,       widget: string }
+          - { name: hours_saturday,  label: Godziny — sobota,       widget: string }
+          - { name: hours_sunday,    label: Godziny — niedziela,    widget: string }
+          - name: closed_days
+            label: Dni, w które lokal jest zamknięty
+            label_singular: Dzień zamknięcia
+            widget: list
+            required: false
+            summary: "{{fields.date}} {{fields.note}}"
+            hint: "Pokazujemy je przy godzinach otwarcia (Kontakt, Rezerwacje, FAQ) i w danych dla Google. Data znika ze strony sama następnego dnia rano."
+            fields:
+              - { name: date, label: Data, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+              - { name: note, label: "Powód (opcjonalnie)", widget: string, required: false, hint: "Np. Wigilia" }
           - { name: reservation_url, label: "Link do rezerwacji online (zjedz.my)", widget: string }
           - name: social
             label: Social media
@@ -256,3 +275,4 @@ collections:
               - { name: instagram,  label: Instagram URL,   widget: string, required: false }
               - { name: tiktok,     label: TikTok URL,      widget: string, required: false }
               - { name: googlemaps, label: Google Maps URL, widget: string, required: false }
+              - { name: youtube,    label: YouTube URL,     widget: string, required: false }

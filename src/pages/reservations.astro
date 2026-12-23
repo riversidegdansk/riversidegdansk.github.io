@@ -14,6 +14,7 @@ const {
   heroImageAlt = '' 
   } = Astro.props;
 
+import ClosedDays from '../components/ui/ClosedDays.astro';
 ---
 
 <BaseLayout
@@ -36,6 +37,7 @@ const {
             <p class="prose-p max-w-sm">Rezerwacje przyjmujemy też telefonicznie: <a href={CONTACT.phoneWorkHref}>{CONTACT.phoneWork}</a>. Stoliki na oszklonym i ogrzewanym tarasie z widokiem na Motławę i Żuraw są dostępne przez cały rok.</p>
             <h2 class="text-2xl tracking-tight text-glass-white mt-10 mb-4">Godziny otwarcia</h2>
             <ul class="prose-p max-w-sm list-none p-0">{CONTACT.hours.map((h) => <li>{h}</li>)}</ul>
+            <ClosedDays class="mb-6 max-w-sm" />
             <p class="prose-p max-w-sm">Pytasz o dania wegetariańskie, przyjście z psem albo rodzinne niedziele? Odpowiedzi znajdziesz w <a href={withBase('/faq')}>FAQ</a>.</p>
           </div>
         </div>

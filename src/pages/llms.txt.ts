@@ -17,7 +17,7 @@ export const GET: APIRoute = async () => {
 ## Informacje praktyczne
 
 - Adres: ${CONTACT.address}, ${CONTACT.city} — nad Motławą, tuż za Zieloną Bramą i Mostem Zielonym
-- Godziny otwarcia: ${CONTACT.hours.join('; ')}
+- Godziny otwarcia: ${CONTACT.hours.join('; ')}${CONTACT.closedDays.length ? `\n- Lokal nieczynny: ${CONTACT.closedDays.map(d => d.label).join('; ')}` : ''}
 - Rezerwacja stolików: online (${CONTACT.reservationUrl}, maksymalnie 10 miejsc) lub telefonicznie ${CONTACT.phoneWork}
 - Imprezy i eventy: ${CONTACT.phoneEvents}
 - E-mail: ${CONTACT.email}

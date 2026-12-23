@@ -10,7 +10,12 @@ import { CONTACT } from '../config/site';
 function tokens(html: boolean): Record<string, string> {
   const link = (href: string, label: string) => (html ? `<a href="${href}">${label}</a>` : label);
   return {
-    '{{godziny}}':            CONTACT.hours.join(html ? '<br/>' : '\n'),
+    '{{godziny}}':            [
+      ...CONTACT.hours,
+      ...(CONTACT.closedDays.length > 0
+        ? ['', `Lokal nieczynny: ${CONTACT.closedDays.map((d) => d.label).join('; ')}.`]
+        : []),
+    ].join(html ? '<br/>' : '\n'),
     '{{telefon_rezerwacje}}': link(CONTACT.phoneWorkHref, CONTACT.phoneWork),
     '{{telefon_imprezy}}':    link(CONTACT.phoneEventsHref, CONTACT.phoneEvents),
     '{{email}}':              link(CONTACT.emailHref, CONTACT.email),
